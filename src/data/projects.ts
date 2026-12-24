@@ -328,8 +328,8 @@ export const projects: Project[] = [
     },
     stack: ["Kotlin", "Jetpack Compose", "Material 3", "Gemini (lectura de pistas)", "ML Kit (OCR on-device)", "Python"],
     result: {
-      es: "Al 23 dic 2026, la versión 4 está construida: 190 crucigramas, 169 de ellos con respuestas para verificar y pedir ayudas. Falta probarla en un teléfono real.",
-      en: "As of Dec 23, 2026, version 4 is built: 190 crosswords, 169 of them with answers for checking and hints. It still has to be tested on a real phone.",
+      es: "Al 23 dic 2026, la versión 4 está construida: 190 crucigramas, 169 de ellos con respuestas para verificar y pedir ayudas. La uso a diario en mi teléfono.",
+      en: "As of Dec 23, 2026, version 4 is built: 190 crosswords, 169 of them with answers for checking and hints. I play it daily on my phone.",
     },
     flow: [
       { es: "Reúne los recortes y lee sus pistas y respuestas", en: "Collects the puzzle images and reads their clues and answers" },
