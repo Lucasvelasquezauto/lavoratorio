@@ -866,6 +866,124 @@ export const projects: Project[] = [
       { es: "Una tarea de Windows publica sola lo aprobado, y las métricas alimentan la siguiente tanda", en: "A Windows task publishes what's approved on its own, and the metrics feed the next batch" },
     ],
   },
+  {
+    slug: "product-profit-check",
+    category: "analisis",
+    color: "cyan",
+    ctaType: "specific",
+    image: "/proyectos/product-profit-check.jpg",
+    gallery: [
+      "/proyectos/media/product-profit-check-1.jpg",
+      "/proyectos/media/product-profit-check-2.jpg",
+      "/proyectos/media/product-profit-check-3.jpg",
+    ],
+    title: {
+      es: "Product Profit Check: calcula cuánto deja cada venta antes de invertir en publicidad",
+      en: "Product Profit Check: work out what each sale leaves you before paying for ads",
+    },
+    short: {
+      es: "Una calculadora en línea para quienes venden por internet. Escribes el precio y los costos de un artículo, y te indica si conviene anunciarlo.",
+      en: "An online calculator for people who sell on the internet. Enter an item's price and costs, and it tells you whether it is worth advertising.",
+    },
+    problem: {
+      es: "Un artículo puede venderse bien y aun así dejar pérdidas: el envío, las comisiones, las devoluciones y la publicidad salen del mismo precio. Muchos vendedores lo descubren después de haber pagado los anuncios.",
+      en: "An item can sell well and still lose money: shipping, fees, refunds and ads all come out of the same price. Many sellers only find out after paying for the ads.",
+    },
+    approach: {
+      es: "Es una aplicación web de un solo archivo, sin servidor ni cuentas: todos los cálculos se hacen en el navegador, los datos se guardan en ese mismo equipo y funciona sin conexión después de la primera carga. A partir del precio, los costos y el presupuesto de prueba calcula el margen, el costo máximo de publicidad por venta y el retorno mínimo que deben dar los anuncios. Con esas cifras y seis preguntas de riesgo aplica reglas fijas y da uno de tres resultados, siempre con la regla que lo decidió. Permite comparar hasta 10 artículos y probar escenarios, por ejemplo qué pasa si la publicidad sube 30 %. Una hoja de cálculo repite las mismas fórmulas y una prueba automática comprueba que las dos coincidan. La ficha de presentación usa Three.js: el precio es una barra en 3D y cada bloque mide lo que cuesta.",
+      en: "It is a single-file web app with no server and no accounts: every calculation runs in the browser, data stays on that device, and it works offline after the first load. From the price, costs and test budget it works out the margin, the most you can pay in ads per sale and the minimum return those ads must bring. With those figures and six risk questions it applies fixed rules and gives one of three results, always naming the rule that decided it. You can compare up to 10 items and test scenarios, such as ad costs rising 30%. A spreadsheet repeats the same formulas, and an automated test checks that both agree. The product page uses Three.js: the price is a 3D bar, and each block is as wide as what it costs.",
+    },
+    stack: ["JavaScript", "HTML / CSS", "Service worker", "localStorage", "Python (openpyxl)", "Three.js", "Playwright + axe-core", "Whop"],
+    result: {
+      es: "Publicada en Whop por suscripción desde noviembre de 2026, en inglés, con una versión gratuita. Al 24 dic 2026 pasan sus 27 pruebas de fórmulas y de control de acceso. Aún no tiene ventas: el trabajo actual es conseguir socios que la recomienden.",
+      en: "Live on Whop as a subscription since November 2026, in English, with a free version. As of Dec 24, 2026, its 27 formula and access-control tests pass. It has no sales yet: the current work is finding partners to recommend it.",
+    },
+    flow: [
+      { es: "Escribes el precio, los costos y el presupuesto de prueba del artículo", en: "You enter the item's price, costs and test budget" },
+      { es: "La calculadora resta cada costo y muestra cuánto queda para publicidad y ganancia", en: "The calculator subtracts each cost and shows what is left for ads and profit" },
+      { es: "Aplica reglas fijas y explica cuál decidió el resultado", en: "It applies fixed rules and explains which one decided the result" },
+      { es: "Comparas artículos y pruebas escenarios antes de pagar anuncios", en: "You compare items and test scenarios before paying for ads" },
+    ],
+  },
+  {
+    slug: "ugc-rate-desk",
+    category: "agentes",
+    color: "amber",
+    ctaType: "specific",
+    image: "/proyectos/ugc-rate-desk.jpg",
+    gallery: [
+      "/proyectos/media/ugc-rate-desk-1.jpg",
+      "/proyectos/media/ugc-rate-desk-2.jpg",
+      "/proyectos/media/ugc-rate-desk-3.jpg",
+    ],
+    title: {
+      es: "UGC Rate Desk: calcula cuánto cobrar por un video y por los derechos de uso",
+      en: "UGC Rate Desk: work out what to charge for a video and its usage rights",
+    },
+    short: {
+      es: "Una aplicación web para creadores de contenido UGC, es decir, quienes graban videos por encargo para marcas. Calcula la tarifa, redacta la propuesta y sigue cada negociación hasta el pago.",
+      en: "A web app for UGC creators, the people who film videos for brands. It works out the rate, drafts the pitch and tracks every deal through to payment.",
+    },
+    problem: {
+      es: "Una marca que quiere usar un video como anuncio durante 90 días no pide lo mismo que una que solo lo publica en sus redes. Quien empieza suele cobrar solo por grabar, porque no sabe cuánto valen los derechos ni cómo explicarlos.",
+      en: "A brand that wants to run a video as an ad for 90 days is not asking for the same thing as one that only posts it. People starting out often charge only for filming, because they don't know what the rights are worth or how to explain them.",
+    },
+    approach: {
+      es: "Es un solo archivo HTML que funciona sin conexión y sin cuentas. Un motor de tarifas separa el valor del video y el de cada derecho (publicidad paga, anuncios desde la cuenta del creador, exclusividad, urgencia) y entrega tres cifras: la mínima, la sugerida y la primera propuesta. Los porcentajes se pueden modificar y sus fuentes están documentadas. Con la misma información redacta un correo de propuesta y dos mensajes de seguimiento, con versiones para siete sectores, y sigue cada negociación en seis etapas con recordatorios. La aplicación y la calculadora gratuita usan el mismo motor; una hoja de cálculo repite sus fórmulas, y una prueba automática comprueba que coincidan. La ficha de presentación usa Three.js: el video lleva detrás una lámina por cada derecho, tan gruesa como lo que cuesta.",
+      en: "It is a single HTML file that works offline, with no accounts. A pricing engine separates the value of the video from each right (paid ads, ads run from the creator's account, exclusivity, rush delivery) and returns three figures: the minimum, the suggested rate and the opening quote. The percentages can be edited and their sources are documented. From the same information it drafts a pitch email and two follow-ups, with versions for seven niches, and sorts deals into six stages with reminders. The app and the free calculator share one engine; a spreadsheet repeats its formulas, and an automated test checks that they match. The product page uses Three.js: behind the video stands one sheet per right, as thick as what it costs.",
+    },
+    stack: ["JavaScript", "HTML / CSS", "localStorage", "Vite", "Cloudflare Workers", "Python (openpyxl)", "Three.js", "Playwright + axe-core", "Whop"],
+    result: {
+      es: "Publicada en Whop por suscripción desde noviembre de 2026, en inglés, con una calculadora gratuita. Al 24 dic 2026 pasan sus 62 pruebas unitarias. Aún no tiene ventas: el trabajo actual es darla a conocer entre educadores y comunidades de creadores.",
+      en: "Live on Whop as a subscription since November 2026, in English, with a free calculator. As of Dec 24, 2026, its 62 unit tests pass. It has no sales yet: the current work is introducing it to educators and creator communities.",
+    },
+    flow: [
+      { es: "Describes el video y marcas los derechos que pide la marca", en: "You describe the video and tick the rights the brand is asking for" },
+      { es: "La aplicación calcula el mínimo, la tarifa sugerida y la primera propuesta", en: "The app works out the minimum, suggested and opening rates" },
+      { es: "Explica cada cobro con una frase lista para enviar", en: "It explains each charge with a sentence ready to send" },
+      { es: "Redacta la propuesta y los mensajes de seguimiento", en: "It drafts the pitch and the follow-up messages" },
+      { es: "Sigue cada negociación desde el primer contacto hasta el pago", en: "It tracks each deal from first contact to payment" },
+    ],
+  },
+  {
+    slug: "objection-gym",
+    category: "agentes",
+    color: "cyan",
+    ctaType: "specific",
+    image: "/proyectos/objection-gym.jpg",
+    gallery: [
+      "/proyectos/media/objection-gym-1.jpg",
+      "/proyectos/media/objection-gym-2.jpg",
+      "/proyectos/media/objection-gym-3.jpg",
+    ],
+    title: {
+      es: "Objection Gym: practica cómo responder objeciones antes de tu próxima llamada de ventas",
+      en: "Objection Gym: practice handling objections before your next sales call",
+    },
+    short: {
+      es: "Un simulador para quienes venden por llamada. Escoges qué responder, el comprador reacciona y el simulador califica tu respuesta.",
+      en: "A simulator for people who sell over the phone. You pick a reply, the buyer reacts and the simulator scores your answer.",
+    },
+    problem: {
+      es: "«Está muy caro» o «lo tengo que pensar» aparecen en plena llamada, sin tiempo para buscar una buena respuesta. Practicar exige un compañero disponible, y equivocarse con un comprador real cuesta la venta.",
+      en: "\"It's too expensive\" or \"I need to think about it\" come up mid-call, with no time to look for a good answer. Practicing takes an available partner, and getting it wrong with a real buyer costs the sale.",
+    },
+    approach: {
+      es: "Es una aplicación web sin servidor ni cuentas que funciona sin conexión. Trae 42 llamadas de cuatro sectores, escritas como historias con ramas en el lenguaje ink: cada respuesta provoca una reacción distinta y puede terminar la llamada. No hay una IA contestando en vivo; las reacciones están escritas de antemano, y por eso el puntaje es siempre el mismo para la misma respuesta. Cada opción recibe puntos en empatía, diagnóstico, manejo de la objeción y siguiente paso, y al final aparece un puntaje de 0 a 100 con lo primero que conviene corregir. Un programa recorre todos los caminos posibles para comprobar que ninguno quede cortado. El audio opcional del comprador se generó con Kokoro, un modelo de voz abierto. La ficha de presentación usa Three.js: cuatro medidores de luces en 3D cambian con cada respuesta.",
+      en: "It is a web app with no server and no accounts that works offline. It comes with 42 calls across four industries, written as branching stories in the ink language: each reply triggers a different reaction and may end the call. There is no live AI answering; the reactions are written in advance, so the same reply always gets the same score. Each option earns points for empathy, diagnosis, objection handling and next step, and the call ends with a score from 0 to 100 and the first thing to fix. A program walks every possible path to check that none is cut short. The buyer's optional audio was generated with Kokoro, an open voice model. The product page uses Three.js: four 3D light meters change with every reply.",
+    },
+    stack: ["JavaScript", "ink / inkjs", "HTML / CSS", "Kokoro-82M (voz)", "Vite", "Cloudflare Workers", "Three.js", "Playwright + axe-core", "Whop"],
+    result: {
+      es: "Publicado en Whop por suscripción desde noviembre de 2026, en inglés, con un ejercicio gratuito. Al 24 dic 2026 pasan sus 46 pruebas automáticas. Aún no tiene ventas, y el contenido no lo ha revisado un vendedor profesional.",
+      en: "Live on Whop as a subscription since November 2026, in English, with a free drill. As of Dec 24, 2026, its 46 automated tests pass. It has no sales yet, and the content has not been reviewed by a professional salesperson.",
+    },
+    flow: [
+      { es: "Escoges una llamada por sector, tipo de trabajo u objeción", en: "You choose a call by industry, role or objection" },
+      { es: "El comprador plantea su duda y escoges qué responder", en: "The buyer raises a concern and you pick a reply" },
+      { es: "El simulador muestra los puntos y cuál era una mejor opción", en: "The simulator shows your points and what a better option was" },
+      { es: "Al terminar indica qué criterio corregir primero", en: "At the end it points out which skill to fix first" },
+    ],
+  },
 ];
 
 export function getProject(slug: string) {
