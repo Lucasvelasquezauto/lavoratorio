@@ -51,6 +51,7 @@ export const t_: Dict = {
   flowTitle: { es: "Flujo del proceso", en: "Process flow" },
   ctaReusable: { es: "Solicita tu copia", en: "Request your copy" },
   ctaSpecific: { es: "Escríbeme por este proyecto", en: "Ask me about this project" },
+  ctaTester: { es: "Quiero probar la app", en: "I want to test the app" },
   footerRights: { es: "Laboratorio en evolución. Nuevos proyectos y exploraciones se incorporan periódicamente.", en: "A lab in progress. New projects and explorations are added regularly." },
 };
 

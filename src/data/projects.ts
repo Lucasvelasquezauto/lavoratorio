@@ -21,7 +21,7 @@ export interface Project {
   stack: string[];
   result: { es: string; en: string };
   flow: FlowStep[];
-  ctaType: "reusable" | "specific";
+  ctaType: "reusable" | "specific" | "tester";
   color: "amber" | "cyan";
   image?: string;
   videos?: ProjectVideo[];
@@ -43,32 +43,32 @@ export const projects: Project[] = [
     ctaType: "specific",
     image: "/proyectos/bot-pagos.png",
     title: {
-      es: "Bot de pagos y recordatorios para consulta psicológica",
-      en: "Payment & reminder bot for a psychology practice",
+      es: "Asistente de cobros para una consulta psicológica",
+      en: "Payment assistant for a psychology practice",
     },
     short: {
-      es: "Automatiza el seguimiento de pagos, los recordatorios de citas y la sincronización de agenda, reduciendo tareas administrativas y eliminando buena parte de la gestión manual.",
-      en: "Automates payment tracking, appointment reminders, and calendar syncing — reducing administrative work and most of the manual effort involved.",
+      es: "Cada mañana le pregunta a la psicóloga, por Telegram, si ya le pagaron las consultas del día anterior. Ella responde con un botón y el registro queda actualizado.",
+      en: "Every morning it asks the psychologist, over Telegram, whether the previous day's sessions have been paid. She answers with a button and the record is updated.",
     },
     problem: {
-      es: "Una psicóloga independiente perdía tiempo cada semana revisando manualmente qué pacientes habían pagado, cruzando eso con su calendario, y escribiendo recordatorios uno por uno.",
-      en: "An independent psychologist lost hours every week manually checking which patients had paid, cross-referencing her calendar, and writing reminders one by one.",
+      es: "Una psicóloga independiente revisaba a mano qué pacientes le habían pagado, comparaba esa lista con su calendario y volvía a escribir el mismo mensaje de cobro una y otra vez.",
+      en: "An independent psychologist checked by hand which patients had paid, compared that list with her calendar, and kept rewriting the same payment message.",
     },
     approach: {
-      es: "Se diseñó un flujo de 7 fases en n8n autohospedado sobre Railway: cada cita en Google Calendar dispara una verificación en Google Sheets (registro de pagos), y según el estado envía un recordatorio automático por Telegram al paciente o a la psicóloga. Un modelo de Gemini redacta el tono del mensaje según el contexto (primera cita, pago pendiente, confirmación).",
-      en: "A 7-phase workflow was designed in self-hosted n8n on Railway: every Google Calendar appointment triggers a check against a Google Sheets payment log, and depending on status it sends an automatic Telegram reminder to the patient or the psychologist. A Gemini model drafts the message tone based on context (first session, pending payment, confirmation).",
+      es: "Son cuatro flujos en n8n, alojado en Railway. El primero lee las citas del día anterior en Google Calendar, las relaciona con la lista de pacientes en Google Sheets y le pregunta a la psicóloga si ya recibió el pago. Ella toca «Pagado», «Recordar mañana» o «No pagó», y otro flujo guarda la respuesta. Si no le han pagado, el asistente le entrega un mensaje de cobro listo para copiar, con el nombre, la fecha y el valor. El tercer flujo vuelve a preguntar cada día por los pagos pendientes y el cuarto envía por correo un informe semanal. El asistente nunca le escribe al paciente: ella decide a quién cobrarle y cuándo. Funciona con reglas fijas, sin inteligencia artificial.",
+      en: "It runs on four n8n workflows hosted on Railway. The first reads the previous day's appointments from Google Calendar, matches them with the patient list in Google Sheets and asks the psychologist whether she has been paid. She taps \"Paid\", \"Remind me tomorrow\" or \"Not paid\", and another workflow saves the answer. If she has not been paid, the assistant gives her a payment message ready to copy, with the name, date and amount. The third workflow asks again every day about pending payments, and the fourth emails a weekly report. The assistant never writes to the patient: she decides whom to remind and when. It works with fixed rules, without artificial intelligence.",
     },
-    stack: ["n8n", "Railway", "Google Calendar API", "Google Sheets API", "Telegram Bot API", "Gemini API"],
+    stack: ["n8n", "Railway", "Google Calendar API", "Google Sheets API", "Telegram Bot API", "Gmail API"],
     result: {
-      es: "Elimina el seguimiento manual de pagos y reduce las citas perdidas por falta de recordatorio.",
-      en: "Removes manual payment tracking and reduces no-shows caused by missing reminders.",
+      es: "Reemplaza la revisión manual de pagos por una pregunta diaria que se responde con un botón. No hay una medición del tiempo ahorrado.",
+      en: "Replaces the manual payment check with a daily question answered with a button. The time saved has not been measured.",
     },
     flow: [
-      { es: "Cita creada en Calendar", en: "Appointment created in Calendar" },
-      { es: "Verifica registro de pago en Sheets", en: "Checks payment record in Sheets" },
-      { es: "Genera mensaje con Gemini", en: "Drafts message with Gemini" },
-      { es: "Envía recordatorio por Telegram", en: "Sends Telegram reminder" },
-      { es: "Actualiza estado en Sheets", en: "Updates status in Sheets" },
+      { es: "Lee en Calendar las citas del día anterior", en: "Reads the previous day's appointments from Calendar" },
+      { es: "Las relaciona con los pacientes en Sheets", en: "Matches them with the patients in Sheets" },
+      { es: "Pregunta por Telegram si ya pagaron", en: "Asks over Telegram whether they have paid" },
+      { es: "Guarda la respuesta y, si falta el pago, sugiere el mensaje de cobro", en: "Saves the answer and, if payment is missing, suggests the message to send" },
+      { es: "Vuelve a preguntar cada día hasta que se registre el pago", en: "Asks again every day until the payment is recorded" },
     ],
   },
   {
@@ -1096,6 +1096,49 @@ export const projects: Project[] = [
       { es: "La aplicación muestra las opciones y qué respaldo tiene cada una", en: "The app shows the options and what supports each one" },
       { es: "Revisas las precauciones", en: "You check the precautions" },
       { es: "Sigues la receta paso a paso, con temporizador", en: "You follow the recipe step by step, with a timer" },
+    ],
+  },
+  {
+    slug: "poker-tutor",
+    category: "analisis",
+    color: "cyan",
+    ctaType: "tester",
+    image: "/proyectos/poker-tutor.jpg",
+    gallery: [
+      "/proyectos/media/poker-tutor-1.jpg",
+      "/proyectos/media/poker-tutor-2.jpg",
+      "/proyectos/media/poker-tutor-3.jpg",
+      "/proyectos/media/poker-tutor-4.jpg",
+      "/proyectos/media/poker-tutor-5.jpg",
+      "/proyectos/media/poker-tutor-6.jpg",
+    ],
+    title: {
+      es: "Poker Tutor: aprende póker comparando tus decisiones con las de los mejores",
+      en: "Poker Tutor: learn poker by comparing your decisions with those of the best",
+    },
+    short: {
+      es: "Una aplicación en español para aprender Texas Hold'em desde cero, sin dinero real. Busco personas mayores de 18 años, con celular Android, para probarla antes de publicarla en Google Play. Si quieres participar, escríbeme por LinkedIn.",
+      en: "An app in Spanish for learning Texas Hold'em from scratch, with no real money. I'm looking for people over 18 with an Android phone to test it before it launches on Google Play. If you'd like to take part, message me on LinkedIn.",
+    },
+    problem: {
+      es: "En el póker puedes decidir bien y perder la mano, o decidir mal y ganarla. Por eso el resultado engaña a quien empieza: no le dice si jugó bien. Y las probabilidades explican solo una parte, porque los mejores jugadores a veces se apartan de ellas.",
+      en: "In poker you can decide well and lose the hand, or decide badly and win it. That makes the result misleading for beginners: it doesn't tell them whether they played well. And the odds explain only part of it, because the best players sometimes depart from them.",
+    },
+    approach: {
+      es: "Nació como un proyecto académico de aprendizaje automático, en cuatro versiones. La primera red neuronal acertaba el 92,9 % de las decisiones, una cifra demasiado buena: los datos le mostraban información posterior a la jugada. Al corregir ese error bajó a 64,9 %. Con 440.249 manos y más variables llegó a 73,8 % y dejó de mejorar, porque no veía las cartas de cada jugador. La versión final aprendió de 10.000 manos con todas las cartas visibles, publicadas por Brown y Sandholm en Science (2019), y acierta el 87,4 %; una regla simple llega al 69,3 %. Esa red cabe en unos 700 KB y funciona dentro del teléfono, sin internet. La aplicación tiene tres partes: un curso de 66 lecciones, partidas contra cinco rivales que deciden con la misma red, y un repaso de manos reales. Después de cada decisión muestra dos lecturas: la probabilidad de ganar y lo que harían los mejores. Es una guía para aprender, no la jugada perfecta. Se construyó con Claude Code; la mesa, las fichas y los personajes son imágenes hechas con IA, y las cartas son Vectorized Playing Cards 3.2, de Chris Aguilar (LGPL 3.0).",
+      en: "It began as an academic machine learning project, in four versions. The first neural network got 92.9% of decisions right, a figure too good to be true: the data was showing it information from after the play. Fixing that error brought it down to 64.9%. With 440,249 hands and more variables it reached 73.8% and stopped improving, because it couldn't see each player's cards. The final version learned from 10,000 hands with every card visible, published by Brown and Sandholm in Science (2019), and gets 87.4% right; a simple rule reaches 69.3%. That network takes up about 700 KB and runs on the phone, offline. The app has three parts: a 66-lesson course, games against five opponents that decide with the same network, and a review of real hands. After each decision it shows two readings: the odds of winning and what the best would do. It is a guide for learning, not the perfect play. It was built with Claude Code; the table, chips and characters are AI-generated images, and the cards are Vectorized Playing Cards 3.2 by Chris Aguilar (LGPL 3.0).",
+    },
+    stack: ["Python", "TensorFlow / Keras", "scikit-learn", "ONNX Runtime Web", "React 19", "TypeScript", "Vite", "GSAP", "Capacitor (Android)", "Vitest", "Claude Code"],
+    result: {
+      es: "Al 26 dic 2026 pasan sus 214 pruebas automáticas y la versión para Android funciona en un emulador. Falta probarla en celulares reales, y para eso es el grupo de prueba: Google Play pide al menos 12 personas inscritas durante 14 días seguidos. No permite apostar ni ganar dinero.",
+      en: "As of Dec 26, 2026, its 214 automated tests pass and the Android version runs in an emulator. It still has to be tested on real phones, which is what the test group is for: Google Play asks for at least 12 people enrolled for 14 days in a row. It does not allow betting or winning money.",
+    },
+    flow: [
+      { es: "Aprendes una idea en una lección corta", en: "You learn one idea in a short lesson" },
+      { es: "Juegas una mano contra cinco rivales", en: "You play a hand against five opponents" },
+      { es: "Decides antes de ver cualquier pista", en: "You decide before seeing any hint" },
+      { es: "La aplicación compara tu decisión con las probabilidades y con los mejores", en: "The app compares your decision with the odds and with the best players" },
+      { es: "Repasas manos reales, jugada por jugada", en: "You review real hands, play by play" },
     ],
   },
 ];

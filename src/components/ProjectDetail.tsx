@@ -12,7 +12,9 @@ import ScrollReveal from "./ScrollReveal";
 export default function ProjectDetail({ project }: { project: Project }) {
   const { lang, t } = useLang();
   const accent = project.color === "amber" ? "var(--lab-amber)" : "var(--lab-cyan)";
-  const ctaLabel = project.ctaType === "reusable" ? t("ctaReusable") : t("ctaSpecific");
+  const ctaLabel = t(
+    { reusable: "ctaReusable", specific: "ctaSpecific", tester: "ctaTester" }[project.ctaType],
+  );
   const [lightbox, setLightbox] = useState<string | null>(null);
 
   useEffect(() => {
