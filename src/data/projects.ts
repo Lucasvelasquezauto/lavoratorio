@@ -1141,6 +1141,46 @@ export const projects: Project[] = [
       { es: "Repasas manos reales, jugada por jugada", en: "You review real hands, play by play" },
     ],
   },
+  {
+    slug: "margarita",
+    category: "agentes",
+    color: "amber",
+    ctaType: "specific",
+    image: "/proyectos/margarita.jpg",
+    gallery: [
+      "/proyectos/media/margarita-1.jpg",
+      "/proyectos/media/margarita-2.jpg",
+      "/proyectos/media/margarita-3.jpg",
+    ],
+    title: {
+      es: "Margarita: agenda, historia clínica y cobros para psicólogos independientes",
+      en: "Margarita: scheduling, clinical records and payments for independent psychologists",
+    },
+    short: {
+      es: "Una aplicación web para psicólogos que atienden por su cuenta en Colombia. Reúne en un solo lugar las citas, la historia clínica, los consentimientos y los pagos.",
+      en: "A web app for psychologists in private practice in Colombia. It brings appointments, clinical records, consent forms and payments together in one place.",
+    },
+    problem: {
+      es: "Quien atiende por su cuenta también es su propia secretaria: agenda en un sitio, guarda notas en otro, pide firmas en papel y persigue pagos por chat. Y la historia clínica es información delicada que no debería estar repartida así.",
+      en: "Anyone in private practice is also their own secretary: scheduling in one place, keeping notes in another, asking for signatures on paper and chasing payments over chat. And a clinical record is sensitive information that should not be scattered like that.",
+    },
+    approach: {
+      es: "Es una aplicación en Next.js y TypeScript, preparada para funcionar en Cloudflare Workers con una base PostgreSQL. Los pacientes reservan sin crear una cuenta y firman los consentimientos con un código. Las notas clínicas se guardan cifradas, y una nota firmada no se puede cambiar: las correcciones quedan como aclaraciones con fecha. Cada psicólogo ve solo sus datos, entra con verificación en dos pasos y cada acción queda en un registro. También aplica escalas clínicas con gráfica de evolución y permite reservar consultorios por horas. WhatsApp y la IA que redacta un borrador de la nota después de la consulta están detrás de adaptadores, para poder cambiar de proveedor. La construyó Claude Code, con un agente que coordina y otros que hacen cada parte.",
+      en: "It is a Next.js and TypeScript app, prepared to run on Cloudflare Workers with a PostgreSQL database. Patients book without creating an account and sign consent forms with a code. Clinical notes are stored encrypted, and a signed note cannot be changed: corrections are added as dated clarifications. Each psychologist sees only their own data, signs in with two-step verification, and every action is logged. It also runs clinical scales with a progress chart and lets professionals book consulting rooms by the hour. WhatsApp and the AI that drafts the note after a session sit behind adapters, so the provider can be changed. It was built by Claude Code, with one agent coordinating and others doing each part.",
+    },
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "PostgreSQL", "Cloudflare Workers (OpenNext)", "pdf-lib", "Vitest", "Claude Code"],
+    result: {
+      es: "Al 21 dic 2026 está construida la primera etapa, con 268 pruebas automáticas aprobadas. Funciona con pacientes ficticios y se está validando con psicólogos. Aún no está publicada: WhatsApp y la IA funcionan simulados, y falta la revisión legal.",
+      en: "As of Dec 21, 2026, the first stage is built, with 268 automated tests passing. It runs with fictional patients and is being validated with psychologists. It is not live yet: WhatsApp and the AI are simulated, and the legal review is pending.",
+    },
+    flow: [
+      { es: "El paciente reserva y recibe el recordatorio", en: "The patient books and receives a reminder" },
+      { es: "Firma el consentimiento con un código", en: "They sign the consent form with a code" },
+      { es: "El psicólogo registra y firma la nota clínica", en: "The psychologist writes and signs the clinical note" },
+      { es: "Aplica una escala y ve la evolución", en: "They run a scale and see the progress" },
+      { es: "Aprueba el comprobante de pago", en: "They approve the payment receipt" },
+    ],
+  },
 ];
 
 export function getProject(slug: string) {
