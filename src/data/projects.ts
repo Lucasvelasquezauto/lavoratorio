@@ -1181,6 +1181,46 @@ export const projects: Project[] = [
       { es: "Aprueba el comprobante de pago", en: "They approve the payment receipt" },
     ],
   },
+  {
+    slug: "arepapp",
+    category: "agentes",
+    color: "cyan",
+    ctaType: "specific",
+    image: "/proyectos/arepapp.jpg",
+    gallery: [
+      "/proyectos/media/arepapp-1.jpg",
+      "/proyectos/media/arepapp-2.jpg",
+      "/proyectos/media/arepapp-3.jpg",
+    ],
+    title: {
+      es: "Arepapp: pedidos y cobros para una venta de arepas de barrio",
+      en: "Arepapp: orders and payments for a neighborhood arepa seller",
+    },
+    short: {
+      es: "Los vecinos ven si hay arepas y piden desde el celular, sin crear una cuenta. Quien vende sabe qué entregar, quién le debe y cuánto comprar.",
+      en: "Neighbors see whether there are arepas and order from their phones, without creating an account. The seller knows what to deliver, who owes money and how much to buy.",
+    },
+    problem: {
+      es: "Cuando los pedidos llegan por WhatsApp, se pierden entre los mensajes. Al final del día hay que buscar en el chat quién pidió, cuántos paquetes, quién ya pagó y cuántos hay que comprar para la próxima entrega.",
+      en: "When orders arrive over WhatsApp, they get lost among the messages. At the end of the day you have to search the chat for who ordered, how many packs, who has paid and how many to buy for the next delivery.",
+    },
+    approach: {
+      es: "Tiene dos partes. La vitrina muestra el precio y si hay arepas hoy, si se reciben encargos para una fecha o si están agotadas; el vecino pide y, si quiere, avisa por WhatsApp con un mensaje ya escrito. El panel, protegido con contraseña y pensado para usarse desde el celular, reúne lo que hay que entregar, lo que falta por cobrar y los paquetes que se deben comprar en la fábrica. El pago y la entrega se marcan por separado, porque muchas veces no ocurren al mismo tiempo, y cambiar un precio no altera los pedidos ya anotados. También puede enviar un aviso al celular cuando entra un pedido, sin mostrar los datos de quien compra. Está pensada para funcionar con los planes gratuitos de Netlify y Neon. La construyó Claude Code, con un agente que coordina y otros que hacen cada parte.",
+      en: "It has two parts. The storefront shows the price and whether there are arepas today, whether orders are open for a given date, or whether they are sold out; the neighbor places an order and can also send a ready-written WhatsApp message. The dashboard, password-protected and designed to be used from a phone, brings together what has to be delivered, what is still owed and how many packs to buy from the factory. Payment and delivery are marked separately, because they often don't happen at the same time, and changing a price doesn't alter orders already placed. It can also send a phone notification when an order comes in, without showing the buyer's details. It is designed to run on the free plans of Netlify and Neon. It was built by Claude Code, with one agent coordinating and others doing each part.",
+    },
+    stack: ["Next.js 15", "React 19", "TypeScript", "PostgreSQL (Neon)", "Netlify", "PWA", "Web Push", "Claude Code"],
+    result: {
+      es: "Al 26 dic 2026 hay una versión de muestra en línea, con precios y pedidos de ejemplo. Todavía no se usa con pedidos reales, y el nombre es provisional.",
+      en: "As of Dec 26, 2026, a sample version is online, with example prices and orders. It is not yet used with real orders, and the name is provisional.",
+    },
+    flow: [
+      { es: "Quien vende marca si hay arepas o cuándo llegan", en: "The seller marks whether there are arepas or when they arrive" },
+      { es: "El vecino pide desde el celular", en: "The neighbor orders from their phone" },
+      { es: "El pedido queda anotado en el panel", en: "The order is recorded in the dashboard" },
+      { es: "El panel suma cuántos paquetes comprar", en: "The dashboard adds up how many packs to buy" },
+      { es: "Se marca la entrega y el pago", en: "Delivery and payment are marked" },
+    ],
+  },
 ];
 
 export function getProject(slug: string) {

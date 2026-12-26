@@ -36,6 +36,8 @@ export const t_: Dict = {
     es: "Formación complementaria en IA, transformación digital, creatividad, liderazgo y otras capacidades relevantes para el diseño y aplicación de soluciones.",
     en: "Complementary training in AI, digital transformation, creativity, leadership, and other capabilities relevant to designing and applying solutions.",
   },
+  certsAi: { es: "Inteligencia artificial", en: "Artificial intelligence" },
+  certsLeadership: { es: "Liderazgo y gestión", en: "Leadership and management" },
   contactTitle: { es: "Hablemos", en: "Let's talk" },
   contactBody: {
     es: "Si buscas una capacitación, una charla o quieres explorar una solución con IA para un problema concreto, escríbeme por LinkedIn.",
