@@ -984,6 +984,120 @@ export const projects: Project[] = [
       { es: "Al terminar indica qué criterio corregir primero", en: "At the end it points out which skill to fix first" },
     ],
   },
+  {
+    slug: "cuna-de-nodos",
+    category: "agentes",
+    color: "amber",
+    ctaType: "specific",
+    image: "/proyectos/cuna-de-nodos.jpg",
+    title: {
+      es: "Cuna de Nodos: una red de contactos para seguir conectados al terminar un curso",
+      en: "Cuna de Nodos: a contact network to stay connected after a course ends",
+    },
+    short: {
+      es: "Una plataforma web para egresados de la Beca SER ANDI, un programa de formación en inteligencia artificial de la ANDI operado por la Universidad EAFIT. Reúne a quienes tienen empresa y a quienes buscan trabajo, y les permite escribirse sin publicar su teléfono.",
+      en: "A web platform for graduates of Beca SER ANDI, an artificial intelligence training program by ANDI, a Colombian business association, run by Universidad EAFIT. It brings together people who run a business and people looking for work, and lets them write to each other without publishing their phone number.",
+    },
+    problem: {
+      es: "Cuando termina un curso, los contactos quedan repartidos en chats que se dejan de leer. Quien busca empleo no sabe qué empresas nacieron en su mismo grupo, y quien tiene una empresa no sabe a quién podría contratar.",
+      en: "When a course ends, contacts are left scattered across chats nobody reads anymore. Someone looking for a job doesn't know which businesses came out of their own group, and a business owner doesn't know who they could hire.",
+    },
+    approach: {
+      es: "Es una aplicación en Next.js 14 con Prisma y PostgreSQL. Se entra solo por invitación, y cada cuenta tiene uno de cuatro roles: emprendedor, empleable, institución o administrador. Hay un directorio de empresas y otro de talento. Para escribirle a alguien se envía una solicitud, y la conversación se abre solo si la otra persona acepta; antes hay que completar el perfil propio. La institución ve métricas y con quién se conecta cada persona, pero no el contenido de los mensajes. El administrador puede activar una vista resumida para invitados, pensada para ferias. Se construyó con Claude Code a partir de una especificación escrita para cada módulo.",
+      en: "It is a Next.js 14 application with Prisma and PostgreSQL. Access is by invitation only, and each account has one of four roles: entrepreneur, job seeker, institution or administrator. There is one directory of companies and another of talent. To write to someone you send a request, and the conversation opens only if the other person accepts; you must complete your own profile first. The institution sees metrics and who is connecting with whom, but not the content of the messages. The administrator can turn on a summary view for guests, designed for fairs. It was built with Claude Code from a written specification for each module.",
+    },
+    stack: ["Next.js 14", "React 18", "TypeScript", "Prisma 6", "PostgreSQL (Supabase)", "NextAuth v5", "Tailwind CSS", "Vitest", "Playwright", "Vercel", "Claude Code"],
+    result: {
+      es: "En línea desde septiembre de 2026 como iniciativa independiente: no es un producto oficial de la ANDI ni de EAFIT. Tiene construidos sus siete módulos. Al 26 dic 2026 pasan sus 43 pruebas unitarias. Aún no hay cifras de uso que permitan decir cuántas conexiones ha generado.",
+      en: "Online since September 2026 as an independent initiative: it is not an official product of ANDI or EAFIT. Its seven modules are built. As of Dec 26, 2026, its 43 unit tests pass. There are no usage figures yet to say how many connections it has created.",
+    },
+    flow: [
+      { es: "La persona recibe una invitación y crea su cuenta", en: "The person receives an invitation and creates an account" },
+      { es: "Completa su perfil o el de su empresa", en: "They complete their profile or their company's" },
+      { es: "Busca en los directorios de empresas y de talento", en: "They search the company and talent directories" },
+      { es: "Envía una solicitud con un primer mensaje", en: "They send a request with a first message" },
+      { es: "Si la otra persona acepta, se abre la conversación", en: "If the other person accepts, the conversation opens" },
+    ],
+  },
+  {
+    slug: "ia-para-ejecutivos",
+    category: "agentes",
+    color: "cyan",
+    ctaType: "specific",
+    image: "/proyectos/ia-para-ejecutivos.jpg",
+    gallery: [
+      "/proyectos/media/ia-para-ejecutivos-1.jpg",
+      "/proyectos/media/ia-para-ejecutivos-2.jpg",
+      "/proyectos/media/ia-para-ejecutivos-3.jpg",
+    ],
+    title: {
+      es: "IA para Ejecutivos: una página donde cada cliente arma su curso y ve el precio al instante",
+      en: "IA para Ejecutivos: a page where each client builds their course and sees the price instantly",
+    },
+    short: {
+      es: "La página de mi curso individual de inteligencia artificial para directivos. Cada persona elige su situación, suma o quita sesiones y ve de inmediato las horas y el valor.",
+      en: "The page for my one-on-one artificial intelligence course for executives. Each person picks their situation, adds or removes sessions, and immediately sees the hours and the price.",
+    },
+    problem: {
+      es: "Pedir información de un curso a la medida suele terminar en una llamada y varios correos antes de conocer el precio. Para alguien con la agenda llena, eso basta para dejarlo para después.",
+      en: "Asking about a custom course often means a call and several emails before you learn the price. For someone with a full calendar, that is enough to put it off.",
+    },
+    approach: {
+      es: "Es un sitio estático en Astro y TypeScript. Las 31 sesiones, las cuatro rutas, las tarifas y las condiciones viven en un solo archivo JSON, así que el contenido y los precios se cambian sin tocar el código. El configurador suma las sesiones según su tipo y duración, aplica el recargo si asisten dos o tres personas y calcula el anticipo y las semanas. Son reglas fijas: no hay una IA decidiendo el precio. La selección cabe en un enlace, lo que permite enviarle a alguien una propuesta ya armada, y también se descarga en PDF. La solicitud sale por WhatsApp o correo y queda registrada en una hoja de Google Sheets. La página se diseñó y programó con Claude Code.",
+      en: "It is a static site in Astro and TypeScript. The 31 sessions, four routes, rates and terms live in a single JSON file, so content and prices change without touching the code. The configurator adds up sessions by type and length, applies a surcharge when two or three people attend, and works out the deposit and the number of weeks. These are fixed rules: no AI decides the price. The selection fits in a link, which makes it possible to send someone a ready-made proposal, and it can also be downloaded as a PDF. The request goes out by WhatsApp or email and is logged in a Google Sheet. The page was designed and coded with Claude Code.",
+    },
+    stack: ["Astro 5", "TypeScript", "Tailwind CSS 4", "JSON", "Google Apps Script", "Google Sheets", "Vercel", "Claude Code"],
+    result: {
+      es: "Publicada en diciembre de 2026, en español. Aún no tiene testimonios, y la página no inventa ninguno: esa sección aparece solo cuando haya uno real.",
+      en: "Live since December 2026, in Spanish. It has no testimonials yet, and the page does not make any up: that section appears only once there is a real one.",
+    },
+    flow: [
+      { es: "La persona elige la situación con la que se identifica", en: "The person picks the situation they identify with" },
+      { es: "La página propone una ruta de sesiones", en: "The page suggests a route of sessions" },
+      { es: "Suma o quita sesiones y ve cambiar las horas y el valor", en: "They add or remove sessions and watch the hours and price change" },
+      { es: "Propone días y horario", en: "They suggest days and times" },
+      { es: "Envía la solicitud por WhatsApp o correo, o descarga la propuesta", en: "They send the request by WhatsApp or email, or download the proposal" },
+    ],
+  },
+  {
+    slug: "yerbateria",
+    category: "agentes",
+    color: "amber",
+    ctaType: "specific",
+    image: "/proyectos/yerbateria.jpg",
+    gallery: [
+      "/proyectos/media/yerbateria-1.jpg",
+      "/proyectos/media/yerbateria-2.jpg",
+      "/proyectos/media/yerbateria-3.jpg",
+    ],
+    title: {
+      es: "Yerbatería: plantas medicinales de Colombia, con la fuente de cada dato",
+      en: "Yerbatería: medicinal plants of Colombia, with a source for every fact",
+    },
+    short: {
+      es: "Una aplicación privada, de uso familiar, para buscar una planta o una molestia y ver cómo se prepara la receta y cuándo no usarla. Funciona sin internet.",
+      en: "A private app for family use: look up a plant or an ailment and see how the remedy is prepared and when not to use it. It works offline.",
+    },
+    problem: {
+      es: "Los remedios caseros pasan de boca en boca, sin decir de dónde salen ni a quién le pueden hacer daño. La información seria existe, pero está repartida entre libros y listados técnicos difíciles de consultar desde la cocina.",
+      en: "Home remedies pass from person to person, with no word on where they come from or who they could harm. Serious information exists, but it is spread across books and technical lists that are hard to use in the kitchen.",
+    },
+    approach: {
+      es: "Es una aplicación web instalable hecha con React 19, Vite y TypeScript. Un proceso automático extrae los datos de las fuentes, los valida contra un esquema y arma un catálogo que se guarda en el teléfono. Las indicaciones, dosis y precauciones se copian literales, cada dato lleva su cita y lo que no tiene fuente no entra. Varios agentes de Claude Code trabajaron por tareas separadas: unos construían, otros organizaban el contenido y otros lo auditaban contra las fuentes. La base es el libro «Plantas medicinales y otros recursos naturales aprobados en Colombia con fines terapéuticos», de Ramiro Fonnegra Gómez (Editorial Universidad de Antioquia, 2023), junto con los listados del Invima y el Vademécum colombiano de plantas medicinales. Las láminas del libro son de Consuelo García Ríos, Gloria María Mora González, Ana Cristina Pareja Galeano, Adriana María Sanín Escobar y Diego Armando Zapata Zapata; otras 19 ilustraciones se hicieron con IA y están señaladas en la aplicación.",
+      en: "It is an installable web app built with React 19, Vite and TypeScript. An automated process extracts the data from the sources, validates it against a schema and builds a catalog stored on the phone. Indications, doses and precautions are copied word for word, every fact carries its citation, and anything without a source is left out. Several Claude Code agents worked on separate tasks: some built, others organized the content and others audited it against the sources. It is based on the book \"Plantas medicinales y otros recursos naturales aprobados en Colombia con fines terapéuticos\" by Ramiro Fonnegra Gómez (Editorial Universidad de Antioquia, 2023), along with the lists from Invima, Colombia's drug and food regulator, and the Vademécum colombiano de plantas medicinales. The book's plates are by Consuelo García Ríos, Gloria María Mora González, Ana Cristina Pareja Galeano, Adriana María Sanín Escobar and Diego Armando Zapata Zapata; another 19 illustrations were made with AI and are labeled as such in the app.",
+    },
+    stack: ["React 19", "Vite", "TypeScript", "Tailwind CSS v4", "MiniSearch", "IndexedDB", "zod", "Vitest", "Playwright", "Vercel", "Claude Code"],
+    result: {
+      es: "Al 26 dic 2026 reúne 156 especies y 199 afecciones en 17 grupos. Es de uso privado, por eso aquí no hay enlace para abrirla. No reemplaza la consulta médica. El texto y las láminas del libro son © de Ramiro Fonnegra Gómez y la Editorial Universidad de Antioquia.",
+      en: "As of Dec 26, 2026, it covers 156 species and 199 ailments in 17 groups. It is for private use, so there is no link to open it here. It does not replace medical advice. The book's text and plates are © Ramiro Fonnegra Gómez and Editorial Universidad de Antioquia.",
+    },
+    flow: [
+      { es: "Buscas una planta o una molestia", en: "You search for a plant or an ailment" },
+      { es: "La aplicación muestra las opciones y qué respaldo tiene cada una", en: "The app shows the options and what supports each one" },
+      { es: "Revisas las precauciones", en: "You check the precautions" },
+      { es: "Sigues la receta paso a paso, con temporizador", en: "You follow the recipe step by step, with a timer" },
+    ],
+  },
 ];
 
 export function getProject(slug: string) {
